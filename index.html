@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ddmediaweb · Tarayıcıda oyna, arkadaşlarınla eğlen</title>
+<meta name="description" content="ddmediaweb ücretsiz tarayıcı oyunları yapar. İndirme yok: oyunu aç, arkadaşlarınla oyna. İlk oyunumuz Havayolu Patronu yayında.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ddmediaweb · Tarayıcı oyunları">
+<meta property="og:description" content="İndirme yok, ücretsiz. Havayolu Patronu'nda İstanbul'dan dünyaya kendi havayolunu kur.">
+<meta property="og:image" content="/img/paylasim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<style>
+:root{--bg:#0b0d16;--bg2:#121527;--card:#171b31;--line:#262b48;--text:#eef0fa;--muted:#9aa1c3;--gold:#f2a900;--a:#6a2cf5;--b:#e0148f;--c:#ff9a1f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,13,22,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.2px}
+.brand img{width:34px;height:34px;border-radius:50%}
+.nav nav{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+.nav nav a:hover{color:var(--text)}
+.hero{position:relative;overflow:hidden;padding:84px 0 72px}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:620px;background:radial-gradient(closest-side,rgba(106,44,245,.45),transparent),radial-gradient(closest-side at 70% 60%,rgba(224,20,143,.35),transparent);filter:blur(10px);z-index:-1}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.08;font-weight:900;letter-spacing:-.5px;max-width:760px}
+.grad{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:18px;font-size:19px;color:var(--muted);max-width:600px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--gold);color:#1a1200;box-shadow:0 8px 24px rgba(242,169,0,.25)}
+.btn.ghost{border:1px solid var(--line);background:var(--bg2)}
+section{padding:64px 0}
+h2{font-size:30px;font-weight:850;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.game .shot{position:relative;aspect-ratio:4/5;background:#0d1222;overflow:hidden}
+.game .shot img,.game .shot video{width:100%;height:100%;object-fit:cover;display:block}
+.game .shot video{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.game:hover .shot video{opacity:1}
+.badge{position:absolute;top:12px;left:12px;background:#16a34a;color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:.4px}
+.game .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.game h3{display:flex;align-items:center;gap:10px;font-size:21px}
+.game h3 img{width:32px;height:32px;border-radius:50%}
+.game p{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.game .btn{margin-top:auto;justify-content:center}
+.soon{border-style:dashed;align-items:center;justify-content:center;text-align:center;min-height:420px;padding:30px;color:var(--muted)}
+.soon .q{font-size:56px;font-weight:900;color:var(--line)}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.about div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.about b{display:block;font-size:18px;margin:6px 0}
+.about .ic{font-size:28px}
+.about p{color:var(--muted);font-size:15px}
+.social{display:flex;flex-wrap:wrap;gap:12px}
+.social a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-weight:700}
+.social a:hover{border-color:var(--b)}
+.social small{display:block;color:var(--muted);font-weight:500}
+.move{background:linear-gradient(135deg,rgba(106,44,245,.18),rgba(224,20,143,.12));border:1px solid var(--line);border-radius:18px;padding:24px}
+.move ol{margin:10px 0 0 20px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:640px){.nav nav{display:none}.hero{padding:56px 0 48px}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/img/ddmediaweb-logo.png" alt="">ddmediaweb</a>
+    <nav><a href="#oyunlar">Oyunlar</a><a href="#biz">Biz kimiz?</a><a href="#topluluk">Topluluk</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Tarayıcıda oyna,<br><span class="grad">arkadaşlarınla eğlen.</span></h1>
+      <p>Ücretsiz tarayıcı oyunları yapıyoruz. İndirme yok, kurulum yok: oyunu aç, arkadaşını davet et, yarışın.</p>
+      <div class="cta">
+        <a class="btn main" href="/havayolu/">✈️ Havayolu Patronu'nu oyna</a>
+        <a class="btn ghost" href="#oyunlar">Tüm oyunlar</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="oyunlar">
+    <div class="wrap">
+      <h2>Oyunlar</h2>
+      <p class="sub">Telefonda ve bilgisayarda çalışır. İlerlemen tarayıcında saklanır.</p>
+      <div class="games">
+        <article class="game">
+          <a class="shot" href="/havayolu/">
+            <span class="badge">YAYINDA</span>
+            <img src="/img/havayolu-kart.jpg" alt="Havayolu Patronu oyun görüntüleri" loading="lazy">
+            <video src="/img/havayolu-onizleme.mp4" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()"></video>
+          </a>
+          <div class="body">
+            <h3><img src="/img/havayolu-ikon.png" alt="">Havayolu Patronu</h3>
+            <p>İstanbul'dan dünyaya kendi havayolunu kur. Rotalarını aç, filonu büyüt, havalimanını yönet, rakiplerini geç ve arkadaşlarınla sıralamada yarış.</p>
+            <div class="tags"><span>Yönetim</span><span>Strateji</span><span>Arkadaşlarla</span><span>Ücretsiz</span></div>
+            <a class="btn main" href="/havayolu/">Şimdi oyna</a>
+          </div>
+        </article>
+        <article class="game soon">
+          <div class="q">?</div>
+          <h3 style="justify-content:center">Yeni oyun yolda</h3>
+          <p>Bir sonraki oyunumuzu sizin fikirlerinizle şekillendiriyoruz. Önerini sosyal medyada bize yaz!</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="biz">
+    <div class="wrap">
+      <h2>Biz kimiz?</h2>
+      <p class="sub">ddmediaweb, birlikte oynamayı seven küçük bir oyun ekibi.</p>
+      <div class="about">
+        <div><span class="ic">🎮</span><b>Anında oyna</b><p>Oyunlarımız tarayıcıda açılır. İndirme yok, hesap açma zorunluluğu yok.</p></div>
+        <div><span class="ic">👫</span><b>Arkadaşlarınla</b><p>Kodunu paylaş, arkadaşlarını ekle, sıralamada birlikte yarışın.</p></div>
+        <div><span class="ic">💡</span><b>Sizin fikirlerinizle</b><p>Yeni bölgeler, etkinlikler ve oyunlar topluluktan gelen önerilerle büyüyor.</p></div>
+        <div><span class="ic">🏡</span><b>Sıcak bir aile</b><p>Herkesin rahatça oynayıp eğlendiği, saygılı bir topluluk kuruyoruz.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tasima">
+    <div class="wrap">
+      <div class="move">
+        <h2 style="font-size:24px">itch.io'da oynuyordun? İlerlemeni buraya taşı</h2>
+        <ol>
+          <li>itch.io'da oyunu aç: <b>Ayar → Kaydını taşı → Kayıt kodumu kopyala</b></li>
+          <li>Burada <a class="grad" href="/havayolu/"><b>Havayolu Patronu</b></a>'nu aç: <b>Ayar → Kaydını taşı</b>, kodu yapıştır ve <b>Kaydı yükle</b>'ye bas</li>
+          <li>Havayolun, paran ve arkadaş kodun aynen gelir.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="topluluk">
+    <div class="wrap">
+      <h2>Topluluk</h2>
+      <p class="sub">Yeni oyunlar, yarışmalar ve güncellemeler için bizi takip et.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/ddmediaweb/" target="_blank" rel="noopener">📸 <span>Instagram<small>@ddmediaweb</small></span></a>
+        <a href="https://www.tiktok.com/@ddmediaweb" target="_blank" rel="noopener">🎵 <span>TikTok<small>@ddmediaweb</small></span></a>
+        <a href="https://x.com/ddmediaweb" target="_blank" rel="noopener">✖️ <span>X<small>@ddmediaweb</small></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ddmediaweb</span>
+    <span><a href="/gizlilik.html">Gizlilik</a></span>
+  </div>
+</footer>
+</body>
+</html>
