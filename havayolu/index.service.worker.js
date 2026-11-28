@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1795853525|4855754';
+const CACHE_VERSION = '1795854859|4464743';
 /** @type {string} */
 const CACHE_PREFIX = 'Havayolu Patronu-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
